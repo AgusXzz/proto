@@ -4,17 +4,19 @@
 const { findAppModules } = require("./src/moduleFinder");
 const { runPipeline } = require("./src/pipeline");
 const { writeProtoFiles } = require("./src/protoWriter");
+const { writeProtoManifest } = require("./src/protoManifestWriter");
 
 async function main() {
   try {
     console.log("Fetching WhatsApp Web bootstrap bundle...");
-    const modules = await findAppModules();
+    const { modules, revision } = await findAppModules();
 
     console.log("Extracting protobuf definitions from modules...");
     const decodedProtoMap = runPipeline(modules);
 
     console.log("Writing .proto files...");
     const fileCount = await writeProtoFiles(decodedProtoMap);
+    await writeProtoManifest(decodedProtoMap, revision);
 
     console.log(`\nSuccess! Generated ${fileCount} proto file(s) in ./proto`);
   } catch (err) {

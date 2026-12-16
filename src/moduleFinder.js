@@ -28,7 +28,7 @@ function applyKnownPatches(source) {
  * protobuf message/enum definitions we actually want to decode.
  */
 async function findAppModules() {
-   const { bootstrapScriptURL } = await fetchServiceWorkerInfo();
+   const { revision, bootstrapScriptURL } = await fetchServiceWorkerInfo();
    const bundleSource = await fetchText(bootstrapScriptURL);
    const patchedSource = applyKnownPatches(bundleSource);
 
@@ -55,7 +55,7 @@ async function findAppModules() {
    }
 
    console.log(`Found ${modulesWithSpec.length} protobuf-bearing modules.`);
-   return modulesWithSpec;
+   return { modules: modulesWithSpec, revision };
 }
 
 module.exports = { findAppModules };

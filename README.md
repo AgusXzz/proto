@@ -1,0 +1,40 @@
+# wa-proto-extractor
+
+This Node.js project extracts WhatsApp Web protobuf definitions from the
+running web application's JavaScript and writes them to `proto/*.proto`.
+
+## Requirements
+
+- Node.js 18 or newer (declared in `package.json`)
+- `npm`
+- Network access to `https://web.whatsapp.com`
+
+## Setup
+
+```sh
+npm install
+```
+
+## Extract protobuf definitions
+
+```sh
+npm start
+# Equivalent to: node index.js
+```
+
+The extractor reads `src/config.js`, downloads the current service worker and
+bootstrap bundle, and writes the resolved definitions under `./proto`. Set
+`DEBUG=1` to include a stack trace when extraction fails:
+
+```sh
+DEBUG=1 npm start
+```
+
+## Project layout
+
+- `index.js` - extraction entry point
+- `src/` - service-worker discovery, HTTP retries, AST parsing, and `.proto`
+  generation
+- `proto/` - extracted `.proto` files and the human-readable `README.md` summary
+- `src/config.js` - WhatsApp URL, HTTP, retry, and output-directory settings
+- `.github/workflows/update-proto.yml` - scheduled daily extraction and commit
