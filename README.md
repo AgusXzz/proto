@@ -35,6 +35,8 @@ DEBUG=1 npm start
 - `index.js` - extraction entry point
 - `src/` - service-worker discovery, HTTP retries, AST parsing, and `.proto`
   generation
-- `proto/` - extracted `.proto` files and the human-readable `README.md` summary
+- `proto/` - extracted `.proto` files plus human-readable `README.md` and
+  machine-readable `.manifest.json` update state
+- `UPDATES.md` - chronological, human-readable extraction changelog
 - `src/config.js` - WhatsApp URL, HTTP, retry, and output-directory settings
 - `.github/workflows/update-proto.yml` - scheduled daily extraction and commit
