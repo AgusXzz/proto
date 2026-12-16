@@ -37,6 +37,7 @@ DEBUG=1 npm start
   generation
 - `proto/` - extracted `.proto` files plus human-readable `README.md` and
   machine-readable `.manifest.json` update state
-- `UPDATES.md` - chronological, human-readable extraction changelog
+- `UPDATES.md` - chronological, human-readable extraction changelog, including
+  added/removed definitions and field or enum-value changes
 - `src/config.js` - WhatsApp URL, HTTP, retry, and output-directory settings
 - `.github/workflows/update-proto.yml` - scheduled daily extraction and commit

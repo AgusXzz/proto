@@ -6,60 +6,217 @@ const crypto = require('crypto');
 const protobuf = require('protobufjs');
 const config = require('./config');
 
-function countDefinitions(entries) {
-   return entries.reduce(
-      (counts, entry) => {
-         counts[entry.type] += 1;
-         return counts;
-      },
-      { message: 0, enum: 0 }
-   );
+function normalizeOptions(options) {
+   if (!options) return {};
+   return Object.keys(options)
+      .sort()
+      .reduce((normalized, key) => {
+         const value = options[key];
+         normalized[key] =
+            value && typeof value === 'object' && !Array.isArray(value)
+               ? normalizeOptions(value)
+               : value;
+         return normalized;
+      }, {});
 }
 
-function getUpdatedProtoFiles(decodedProtoMap) {
-   return Object.keys(decodedProtoMap).sort().reduce((files, protoName) => {
-      const counts = countDefinitions(decodedProtoMap[protoName]);
-      files[protoName] = {
-         messages: counts.message,
-         enums: counts.enum,
-         definitions: decodedProtoMap[protoName].length,
-      };
-      return files;
-   }, {});
+function getProtoSchema(root) {
+   const schema = {};
+
+   function visit(object) {
+      for (const nested of object.nestedArray || []) {
+         if (nested instanceof protobuf.Type) {
+            const fields = {};
+            for (const field of nested.fieldsArray) {
+               fields[field.name] = {
+                  id: field.id,
+                  type: field.type,
+                  rule: field.rule || 'optional',
+                  keyType: field.keyType || null,
+                  oneof: field.partOf ? field.partOf.name : null,
+                  options: normalizeOptions(field.options),
+               };
+            }
+            schema[nested.fullName.replace(/^\./, '')] = {
+               kind: 'message',
+               fields,
+               options: normalizeOptions(nested.options),
+            };
+         } else if (nested instanceof protobuf.Enum) {
+            schema[nested.fullName.replace(/^\./, '')] = {
+               kind: 'enum',
+               values: { ...nested.values },
+               options: normalizeOptions(nested.options),
+            };
+         }
+         visit(nested);
+      }
+   }
+
+   visit(root);
+   return schema;
 }
 
-async function hashFile(filePath) {
-   const content = await fs.readFile(filePath);
-   return crypto.createHash('sha256').update(content).digest('hex');
-}
-
-async function countProtoTypes(filePath, fallback) {
+async function captureProtoSchema(outputDir = config.outputDir) {
+   let entries;
    try {
-      const root = await protobuf.load(filePath);
-      let messages = 0;
-      let enums = 0;
+      entries = await fs.readdir(outputDir, { withFileTypes: true });
+   } catch (err) {
+      if (err.code === 'ENOENT') return {};
+      throw err;
+   }
 
-      root.resolveAll();
-      function visit(object) {
-         for (const nested of object.nestedArray || []) {
-            if (nested instanceof protobuf.Type) messages += 1;
-            if (nested instanceof protobuf.Enum) enums += 1;
-            visit(nested);
+   const previous = {};
+   for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const protoName = entry.name;
+      const filePath = path.join(outputDir, protoName, `${protoName}.proto`);
+
+      let source;
+      try {
+         source = await fs.readFile(filePath, 'utf8');
+      } catch (err) {
+         if (err.code === 'ENOENT') continue;
+         throw err;
+      }
+
+      previous[protoName] = {
+         schema: getProtoSchema(protobuf.parse(source).root),
+         sha256: crypto.createHash('sha256').update(source).digest('hex'),
+      };
+   }
+
+   return previous;
+}
+
+async function readProtoFile(filePath) {
+   const source = await fs.readFile(filePath, 'utf8');
+   return {
+      schema: getProtoSchema(protobuf.parse(source).root),
+      sha256: crypto.createHash('sha256').update(source).digest('hex'),
+   };
+}
+
+function describeField(field) {
+   const type = field.keyType ? `map<${field.keyType}, ${field.type}>` : field.type;
+   const oneof = field.oneof ? `, oneof ${field.oneof}` : '';
+   const options = formatOptions(field.options);
+   return `${field.rule} ${type} (tag ${field.id}${oneof})${options}`;
+}
+
+function formatOptions(options) {
+   const entries = Object.entries(options || {});
+   if (!entries.length) return '';
+   const formatted = entries
+      .map(([name, value]) => `${name}=${JSON.stringify(value)}`)
+      .join(', ');
+   return ` [${formatted}]`;
+}
+
+function describeDefinition(definition) {
+   if (definition.kind === 'enum') {
+      const values = Object.entries(definition.values)
+         .map(([name, value]) => `  - \`${name} = ${value}\``)
+         .join('\n');
+      return values || '  - No values';
+   }
+
+   const fields = Object.entries(definition.fields)
+      .map(([name, field]) => `  - \`${name}\`: ${describeField(field)}`)
+      .join('\n');
+   return fields || '  - No fields';
+}
+
+function compareDefinitions(previousFiles, currentFiles) {
+   const changes = [];
+   const protoNames = new Set([
+      ...Object.keys(previousFiles),
+      ...Object.keys(currentFiles),
+   ]);
+
+   for (const protoName of [...protoNames].sort()) {
+      const previous = previousFiles[protoName]?.schema || {};
+      const current = currentFiles[protoName]?.schema || {};
+      const definitions = new Set([
+         ...Object.keys(previous),
+         ...Object.keys(current),
+      ]);
+
+      for (const name of [...definitions].sort()) {
+         const before = previous[name];
+         const after = current[name];
+         if (!before) {
+            changes.push(
+               `- Added ${after.kind} \`${name}\`:\n${describeDefinition(after)}`
+            );
+            continue;
+         }
+         if (!after) {
+            changes.push(
+               `- Removed ${before.kind} \`${name}\`:\n${describeDefinition(before)}`
+            );
+            continue;
+         }
+         if (before.kind !== after.kind) {
+            changes.push(`- Changed \`${name}\` from ${before.kind} to ${after.kind}.`);
+            continue;
+         }
+
+         if (JSON.stringify(before.options) !== JSON.stringify(after.options)) {
+            changes.push(
+               `- Updated ${after.kind} options for \`${name}\`: ${JSON.stringify(before.options)} → ${JSON.stringify(after.options)}.`
+            );
+         }
+
+         if (after.kind === 'message') {
+            const fieldNames = new Set([
+               ...Object.keys(before.fields),
+               ...Object.keys(after.fields),
+            ]);
+            for (const fieldName of [...fieldNames].sort()) {
+               const oldField = before.fields[fieldName];
+               const newField = after.fields[fieldName];
+               const fieldPath = `${name}.${fieldName}`;
+               if (!oldField) {
+                  changes.push(`- Added field \`${fieldPath}\`: ${describeField(newField)}.`);
+               } else if (!newField) {
+                  changes.push(`- Removed field \`${fieldPath}\`: ${describeField(oldField)}.`);
+               } else if (JSON.stringify(oldField) !== JSON.stringify(newField)) {
+                  changes.push(
+                     `- Updated field \`${fieldPath}\`: ${describeField(oldField)} → ${describeField(newField)}.`
+                  );
+               }
+            }
+         } else {
+            const valueNames = new Set([
+               ...Object.keys(before.values),
+               ...Object.keys(after.values),
+            ]);
+            for (const valueName of [...valueNames].sort()) {
+               const oldValue = before.values[valueName];
+               const newValue = after.values[valueName];
+               const valuePath = `${name}.${valueName}`;
+               if (oldValue === undefined) {
+                  changes.push(`- Added enum value \`${valuePath} = ${newValue}\`.`);
+               } else if (newValue === undefined) {
+                  changes.push(`- Removed enum value \`${valuePath} = ${oldValue}\`.`);
+               } else if (oldValue !== newValue) {
+                  changes.push(`- Updated enum value \`${valuePath}\`: ${oldValue} → ${newValue}.`);
+               }
+            }
          }
       }
-      visit(root);
-
-      return { messages, enums, definitions: messages + enums };
-   } catch (err) {
-      return fallback;
    }
+
+   return changes;
 }
 
 async function readJson(filePath) {
    try {
       return JSON.parse(await fs.readFile(filePath, 'utf8'));
    } catch (err) {
-      return null;
+      if (err.code === 'ENOENT') return null;
+      throw err;
    }
 }
 
@@ -90,7 +247,9 @@ async function writeUpdatesLog(update, outputDir) {
       (update.removed.length
          ? `- **Removed:** ${update.removed.map((name) => `\`${name}\``).join(', ')}\n`
          : '') +
-      `- **Current totals:** ${update.fileCount} proto files, ${update.definitionCount} definitions\n`;
+      `- **Current totals:** ${update.fileCount} proto files, ${update.definitionCount} definitions\n\n` +
+      '### What changed\n\n' +
+      (update.details.length ? `${update.details.join('\n')}\n` : '- No message, field, or enum changes detected.\n');
 
    await fs.writeFile(
       updatesPath,
@@ -103,34 +262,42 @@ async function readTextOrEmpty(filePath) {
    try {
       return await fs.readFile(filePath, 'utf8');
    } catch (err) {
-      return '';
+      if (err.code === 'ENOENT') return '';
+      throw err;
    }
 }
 
 async function writeProtoManifest(
    decodedProtoMap,
    revision,
-   outputDir = config.outputDir
+   outputDir = config.outputDir,
+   capturedPrevious = null
 ) {
    const protoNames = Object.keys(decodedProtoMap).sort();
    const snapshotPath = path.join(outputDir, '.manifest.json');
    const previousSnapshot = await readJson(snapshotPath);
-   const fallbackFiles = getUpdatedProtoFiles(decodedProtoMap);
    const files = {};
 
    for (const protoName of protoNames) {
       const filePath = path.join(outputDir, protoName, `${protoName}.proto`);
-      const counts = await countProtoTypes(filePath, fallbackFiles[protoName]);
-      files[protoName] = {
-         ...counts,
-         sha256: await hashFile(filePath),
-      };
+      const parsed = await readProtoFile(filePath);
+      const counts = Object.values(parsed.schema).reduce(
+         (result, definition) => {
+            result[definition.kind === 'message' ? 'messages' : 'enums'] += 1;
+            result.definitions += 1;
+            return result;
+         },
+         { messages: 0, enums: 0, definitions: 0 }
+      );
+      files[protoName] = { ...counts, ...parsed };
    }
 
-   const previousFiles = previousSnapshot?.files || {};
+   const previousFiles = capturedPrevious || previousSnapshot?.files || {};
    const previousNames = Object.keys(previousFiles).sort();
-   const added = protoNames.filter((name) => !previousNames.includes(name));
-   const removed = previousNames.filter((name) => !protoNames.includes(name));
+   const currentNameSet = new Set(protoNames);
+   const previousNameSet = new Set(previousNames);
+   const added = protoNames.filter((name) => !previousNameSet.has(name));
+   const removed = previousNames.filter((name) => !currentNameSet.has(name));
    const changed = protoNames.filter(
       (name) =>
          previousFiles[name] &&
@@ -141,6 +308,7 @@ async function writeProtoManifest(
          previousFiles[name] &&
          previousFiles[name].sha256 === files[name].sha256
    );
+   const details = compareDefinitions(previousFiles, files);
 
    const definitionCount = protoNames.reduce(
       (total, name) => total + files[name].definitions,
@@ -148,9 +316,13 @@ async function writeProtoManifest(
    );
    const updatedDate = new Date().toISOString().slice(0, 10);
    const changeSummary =
-      !previousSnapshot
+      previousNames.length === 0
          ? 'Initial extraction'
-         : `${added.length} added, ${changed.length} changed, ${removed.length} removed`;
+         : details.length === 0
+           ? !previousSnapshot
+              ? 'Baseline saved; no schema changes detected'
+              : 'No schema changes detected'
+           : `${added.length} proto files added, ${changed.length} modified, ${removed.length} removed; ${details.length} schema changes`;
 
    const rows = protoNames.map(
       (name) =>
@@ -175,6 +347,8 @@ async function writeProtoManifest(
          ? `- **Removed:** ${removed.map((name) => `\`${name}\``).join(', ')}\n`
          : '- **Removed:** None\n') +
       `- **Unchanged:** ${unchanged.length}\n\n` +
+      '## What changed\n\n' +
+      (details.length ? `${details.join('\n')}\n\n` : 'No message, field, or enum changes detected.\n\n') +
       '## Proto index\n\n' +
       '| Proto file | Messages | Enums | Definitions |\n' +
       '|---|---:|---:|---:|\n' +
@@ -207,9 +381,10 @@ async function writeProtoManifest(
          removed,
          fileCount: protoNames.length,
          definitionCount,
+         details,
       },
       outputDir
    );
 }
 
-module.exports = { writeProtoManifest };
+module.exports = { writeProtoManifest, captureProtoSchema };
