@@ -1,36 +1,54 @@
 # WhatsApp Proto Definitions
 
-- **Last extracted:** 2026-12-16
-- **WhatsApp Web version:** 2.3000.1059381131
-- **Proto files:** 25
-- **Total definitions:** 244
+> **Latest extraction:** 2026-12-17 | **WhatsApp Web:** `2.3000.1059513149`
 
-## Available proto files
+## Update summary
 
-| Proto file | Messages | Enums |
-|---|---:|---:|
-| AICommon | 59 | 5 |
-| AICommonDeprecated | 10 | 2 |
-| Adv | 5 | 1 |
-| Aea | 1 | 0 |
-| Cert | 2 | 0 |
-| ChatLockSettings | 1 | 0 |
-| CompanionReg | 11 | 1 |
-| DeviceCapabilities | 1 | 0 |
-| E2E | 36 | 3 |
-| Ephemeral | 1 | 0 |
-| HistorySync | 20 | 2 |
-| MdStorageChatRowOpaqueData | 1 | 0 |
-| MdStorageMsgRowOpaqueData | 3 | 0 |
-| MmsRetry | 2 | 0 |
-| Protocol | 3 | 0 |
-| Reporting | 2 | 0 |
-| ServerSync | 12 | 0 |
-| SignalLocalStorageProtocol | 7 | 0 |
-| SignalWhisperTextProtocol | 6 | 0 |
-| StatusAttributions | 1 | 0 |
-| SyncAction | 6 | 2 |
-| UserPassword | 1 | 0 |
-| VnameCert | 5 | 0 |
-| Wa6 | 2 | 0 |
-| Web | 30 | 0 |
+| Proto files | Definitions | Added | Changed | Removed |
+|---:|---:|---:|---:|---:|
+| 25 | 879 | 0 | 1 | 0 |
+
+## Changes
+
+- **Added:** None
+- **Changed:** `Wa6`
+- **Removed:** None
+- **Unchanged:** 24
+
+## What changed
+
+- Added field `Wa6.HandshakeMessage.ClientHello.serverAuthProfile`: optional unknown (tag 12).
+- Added message `Wa6.unknown`:
+  - No fields
+
+## Proto index
+
+| Proto file | Messages | Enums | Definitions |
+|---|---:|---:|---:|
+| `AICommon` | 86 | 34 | 120 |
+| `AICommonDeprecated` | 16 | 6 | 22 |
+| `Adv` | 5 | 1 | 6 |
+| `Aea` | 1 | 1 | 2 |
+| `Cert` | 5 | 0 | 5 |
+| `ChatLockSettings` | 1 | 0 | 1 |
+| `CompanionReg` | 13 | 2 | 15 |
+| `DeviceCapabilities` | 16 | 4 | 20 |
+| `E2E` | 250 | 94 | 344 |
+| `Ephemeral` | 1 | 0 | 1 |
+| `HistorySync` | 20 | 10 | 30 |
+| `MdStorageChatRowOpaqueData` | 4 | 1 | 5 |
+| `MdStorageMsgRowOpaqueData` | 11 | 3 | 14 |
+| `MmsRetry` | 2 | 1 | 3 |
+| `Protocol` | 3 | 1 | 4 |
+| `Reporting` | 2 | 0 | 2 |
+| `ServerSync` | 14 | 1 | 15 |
+| `SignalLocalStorageProtocol` | 15 | 0 | 15 |
+| `SignalWhisperTextProtocol` | 6 | 0 | 6 |
+| `StatusAttributions` | 9 | 5 | 14 |
+| `SyncAction` | 112 | 33 | 145 |
+| `UserPassword` | 3 | 2 | 5 |
+| `VnameCert` | 6 | 5 | 11 |
+| `Wa6` | 14 | 13 | 27 |
+| `Web` | 34 | 13 | 47 |
+
+_Generated automatically by `npm start`; this page contains summaries only._
