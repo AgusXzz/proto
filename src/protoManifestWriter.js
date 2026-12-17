@@ -58,6 +58,14 @@ function getProtoSchema(root) {
 }
 
 async function captureProtoSchema(outputDir = config.outputDir) {
+   const snapshot = await readJson(path.join(outputDir, '.manifest.json'));
+   if (
+      snapshot?.files &&
+      Object.values(snapshot.files).every((file) => file.schema)
+   ) {
+      return snapshot.files;
+   }
+
    let entries;
    try {
       entries = await fs.readdir(outputDir, { withFileTypes: true });

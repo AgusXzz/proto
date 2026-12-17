@@ -8,6 +8,7 @@ const {
   captureProtoSchema,
   writeProtoManifest,
 } = require("./src/protoManifestWriter");
+const { measure } = require("./src/timing");
 
 async function main() {
   try {
@@ -15,16 +16,22 @@ async function main() {
     const { modules, revision } = await findAppModules();
 
     console.log("Extracting protobuf definitions from modules...");
-    const decodedProtoMap = runPipeline(modules);
+    const decodedProtoMap = await measure(
+      "extract protobuf definitions",
+      () => runPipeline(modules)
+    );
 
-    const previousProtoSchema = await captureProtoSchema();
+    const previousProtoSchema = await measure(
+      "load previous schema snapshot",
+      () => captureProtoSchema()
+    );
     console.log("Writing .proto files...");
-    const fileCount = await writeProtoFiles(decodedProtoMap);
-    await writeProtoManifest(
-      decodedProtoMap,
-      revision,
-      undefined,
-      previousProtoSchema
+    const fileCount = await measure(
+      "write proto files",
+      () => writeProtoFiles(decodedProtoMap)
+    );
+    await measure("write update reports", () =>
+      writeProtoManifest(decodedProtoMap, revision, undefined, previousProtoSchema)
     );
 
     console.log(`\nSuccess! Generated ${fileCount} proto file(s) in ./proto`);

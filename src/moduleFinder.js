@@ -1,9 +1,11 @@
 'use strict';
 
 const acorn = require('acorn');
+const { parseScript } = require('meriyah');
 const { fetchText } = require('./httpClient');
 const { extractAllExpressions } = require('./astUtils');
 const { fetchServiceWorkerInfo } = require('./serviceWorker');
+const { measure } = require('./timing');
 
 /**
  * One known WhatsApp quirk: this specific enum's type list is split across
@@ -22,30 +24,54 @@ function applyKnownPatches(source) {
    );
 }
 
+function parseBootstrapBundle(source) {
+   try {
+      return parseScript(source, { next: true, webcompat: true }).body;
+   } catch (meriyahError) {
+      if (process.env.DEBUG) {
+         console.warn(
+            `[moduleFinder] Meriyah fallback to Acorn: ${meriyahError.message}`
+         );
+      }
+
+      try {
+         return acorn.parse(source, { ecmaVersion: 'latest' }).body;
+      } catch (acornError) {
+         throw new Error(
+            `Failed to parse bootstrap bundle as JavaScript: ${acornError.message}. ` +
+               `Meriyah also rejected the bundle (${meriyahError.message}); ` +
+               'the bundle format may have changed upstream.',
+            { cause: acornError }
+         );
+      }
+   }
+}
+
 /**
  * Downloads WhatsApp Web's bootstrap bundle, parses it, and returns only
  * the top-level module wrappers that define an `internalSpec` — i.e. the
  * protobuf message/enum definitions we actually want to decode.
  */
 async function findAppModules() {
-   const { revision, bootstrapScriptURL } = await fetchServiceWorkerInfo();
-   const bundleSource = await fetchText(bootstrapScriptURL);
+   const { revision, bootstrapScriptURL } = await measure(
+      'fetch service worker',
+      () => fetchServiceWorkerInfo()
+   );
+   const bundleSource = await measure(
+      'fetch bootstrap bundle',
+      () => fetchText(bootstrapScriptURL)
+   );
    const patchedSource = applyKnownPatches(bundleSource);
-
-   let parsedBody;
-   try {
-      parsedBody = acorn.parse(patchedSource, { ecmaVersion: 'latest' }).body;
-   } catch (err) {
-      throw new Error(
-         `Failed to parse bootstrap bundle as JavaScript: ${err.message}. ` +
-            'The bundle format may have changed upstream.'
-      );
-   }
-
-   const modulesWithSpec = parsedBody.filter((node) => {
-      const expressions = extractAllExpressions(node);
-      return expressions.some((e) => e?.left?.property?.name === 'internalSpec');
-   });
+   const parsedBody = await measure(
+      'parse bootstrap bundle',
+      () => parseBootstrapBundle(patchedSource)
+   );
+   const modulesWithSpec = await measure('find protobuf modules', () =>
+      parsedBody.filter((node) => {
+         const expressions = extractAllExpressions(node);
+         return expressions.some((e) => e?.left?.property?.name === 'internalSpec');
+      })
+   );
 
    if (!modulesWithSpec.length) {
       throw new Error(
@@ -58,4 +84,4 @@ async function findAppModules() {
    return { modules: modulesWithSpec, revision };
 }
 
-module.exports = { findAppModules };
+module.exports = { findAppModules, parseBootstrapBundle };

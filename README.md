@@ -36,11 +36,16 @@ bootstrap bundle, and writes the resolved definitions under `./proto`. Set
 DEBUG=1 npm start
 ```
 
+Use `PROFILE=1 npm start` to print per-stage timings when investigating a slow
+extraction.
+
 ## Project layout
 
 - `index.js` - extraction entry point
 - `src/` - service-worker discovery, HTTP retries, AST parsing, and `.proto`
   generation
+- `meriyah` parses the bootstrap bundle for speed; Acorn is retained as a
+  compatibility fallback when the bundle uses unsupported syntax
 - `proto/` - extracted `.proto` files plus human-readable `README.md` and
   machine-readable `.manifest.json` update state
 - `UPDATES.md` - chronological, human-readable extraction changelog, including
