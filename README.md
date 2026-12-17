@@ -15,6 +15,12 @@ running web application's JavaScript and writes them to `proto/*.proto`.
 npm install
 ```
 
+Run the focused regression tests with:
+
+```sh
+npm test
+```
+
 ## Extract protobuf definitions
 
 ```sh

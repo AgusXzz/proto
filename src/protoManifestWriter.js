@@ -17,16 +17,16 @@ function normalizeOptions(options) {
                ? normalizeOptions(value)
                : value;
          return normalized;
-      }, {});
+      }, Object.create(null));
 }
 
 function getProtoSchema(root) {
-   const schema = {};
+   const schema = Object.create(null);
 
    function visit(object) {
       for (const nested of object.nestedArray || []) {
          if (nested instanceof protobuf.Type) {
-            const fields = {};
+            const fields = Object.create(null);
             for (const field of nested.fieldsArray) {
                fields[field.name] = {
                   id: field.id,

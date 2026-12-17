@@ -12,7 +12,7 @@ const { stringifyEntity } = require('./protoStringifier');
 
 /** Step 1: build cross-module reference tables for every module. */
 function buildModulesInfo(modules) {
-   const modulesInfo = {};
+   const modulesInfo = Object.create(null);
 
    for (const module of modules) {
       const moduleName = module.expression.arguments[0].value;
@@ -55,7 +55,8 @@ function populateMessageSpecs(modules, modulesInfo) {
 const { hasType } = require('./protoImportResolver');
 
 function buildDecodedProtoMap(modules, modulesInfo, moduleIndentationMap) {
-   const decodedProtoMap = {};
+   const decodedProtoMap = Object.create(null);
+   const entryIndexes = new Map();
 
    for (const module of modules) {
       const moduleName = module.expression.arguments[0].value;
@@ -75,10 +76,13 @@ function buildDecodedProtoMap(modules, modulesInfo, moduleIndentationMap) {
          const { name, content } = stringifyEntity(identifier, context);
          const type = content.startsWith('message') ? 'message' : 'enum';
 
-         decodedProtoMap[protoName] = decodedProtoMap[protoName] || [];
-         const existingIndex = decodedProtoMap[protoName].findIndex(
-            (entry) => entry.name === name
-         );
+         if (!decodedProtoMap[protoName]) {
+            decodedProtoMap[protoName] = [];
+            entryIndexes.set(protoName, new Map());
+         }
+         const entries = decodedProtoMap[protoName];
+         const indexesByName = entryIndexes.get(protoName);
+         const existingIndex = indexesByName.get(name);
 
          const entry = {
             protoName,
@@ -87,11 +91,12 @@ function buildDecodedProtoMap(modules, modulesInfo, moduleIndentationMap) {
             content,
          };
 
-         if (existingIndex === -1) {
-            decodedProtoMap[protoName].push(entry);
+         if (existingIndex === undefined) {
+            indexesByName.set(name, entries.length);
+            entries.push(entry);
          } else {
             // Optional: update if content is different or more complete
-            decodedProtoMap[protoName][existingIndex] = entry;
+            entries[existingIndex] = entry;
          }
 
          // Attach hasType helper using the optimized cache from protoImportResolver

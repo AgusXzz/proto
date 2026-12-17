@@ -21,13 +21,19 @@ function sleep(ms) {
  * Replaces request-promise-native (deprecated, unmaintained, has open CVEs)
  * with native fetch, which every supported Node runtime already ships.
  *
+ * `retries` is the number of attempts made after the initial request.
  * Exponential backoff: delay = baseDelay * (2 ^ (attempt - 1))
  * This prevents overwhelming the server during transient failures.
  */
 async function fetchText(url, { retries = config.maxRetries } = {}) {
-   let lastError;
+   if (!Number.isInteger(retries) || retries < 0) {
+      throw new TypeError('retries must be a non-negative integer');
+   }
 
-   for (let attempt = 1; attempt <= retries; attempt += 1) {
+   let lastError;
+   const maxAttempts = retries + 1;
+
+   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
       const controller = new AbortController();
       const timeout = setTimeout(
          () => controller.abort(),
@@ -50,11 +56,21 @@ async function fetchText(url, { retries = config.maxRetries } = {}) {
          return await response.text();
       } catch (err) {
          lastError = err;
-         const isLastAttempt = attempt === retries;
+         const isLastAttempt = attempt === maxAttempts;
+         const retryable =
+            !(err instanceof HttpError) ||
+            err.status === 408 ||
+            err.status === 429 ||
+            err.status >= 500;
          const reason = err.name === 'AbortError' ? 'timed out' : err.message;
          console.warn(
-            `[httpClient] attempt ${attempt}/${retries} for ${url} failed: ${reason}`
+            `[httpClient] attempt ${attempt}/${maxAttempts} for ${url} failed: ${reason}`
          );
+
+         if (!retryable || isLastAttempt) {
+            if (err instanceof HttpError && !retryable) throw err;
+            break;
+         }
 
          if (!isLastAttempt) {
             // Exponential backoff: 2^(attempt-1) * baseDelay
@@ -66,8 +82,9 @@ async function fetchText(url, { retries = config.maxRetries } = {}) {
       }
    }
 
-   throw new HttpError(`Failed to fetch ${url} after ${retries} attempts`, {
+   throw new HttpError(`Failed to fetch ${url} after ${maxAttempts} attempts`, {
       url,
+      status: lastError?.status,
       cause: lastError,
    });
 }
