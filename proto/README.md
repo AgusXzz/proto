@@ -1,54 +1,492 @@
 # WhatsApp Proto Definitions
 
-> **Latest extraction:** 2026-12-17 | **WhatsApp Web:** `2.3000.1059513149`
+> **Latest extraction:** 2026-12-17 | **WhatsApp Web:** `2.3000.1059545064`
 
 ## Update summary
 
 | Proto files | Definitions | Added | Changed | Removed |
 |---:|---:|---:|---:|---:|
-| 25 | 879 | 0 | 1 | 0 |
+| 25 | 1075 | 0 | 12 | 0 |
 
 ## Changes
 
 - **Added:** None
-- **Changed:** `Wa6`
+- **Changed:** `AICommon`, `AICommonDeprecated`, `DeviceCapabilities`, `E2E`, `MdStorageChatRowOpaqueData`, `MdStorageMsgRowOpaqueData`, `SignalLocalStorageProtocol`, `StatusAttributions`, `SyncAction`, `UserPassword`, `Wa6`, `Web`
 - **Removed:** None
-- **Unchanged:** 24
+- **Unchanged:** 13
 
 ## What changed
 
-- Added field `Wa6.HandshakeMessage.ClientHello.serverAuthProfile`: optional unknown (tag 12).
-- Added message `Wa6.unknown`:
+- Added message `AICommon.AIHomeActionType`:
   - No fields
+- Updated field `AICommon.AIRegenerateMetadata.messageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Added message `AICommon.AIThreadType`:
+  - No fields
+- Added message `AICommon.BotFeatureType`:
+  - No fields
+- Updated field `AICommon.BotFeedbackMessage.messageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Added message `AICommon.BotPlanningSearchSourceProvider`:
+  - No fields
+- Added message `AICommon.BotPlanningSearchSourcesMetadata`:
+  - No fields
+- Added message `AICommon.BotPlanningStepSectionMetadata`:
+  - No fields
+- Updated field `AICommon.BotPluginMetadata.parentPluginMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 10) → optional Protocol.MessageKey (tag 10).
+- Updated field `AICommon.BotReminderMetadata.requestMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Added message `AICommon.PlanningStepStatus`:
+  - No fields
+- Added message `AICommon.SideBySideSurveyAbandonEventData`:
+  - No fields
+- Added message `AICommon.SideBySideSurveyAnalyticsData`:
+  - No fields
+- Added message `AICommon.SideBySideSurveyCTAClickEventData`:
+  - No fields
+- Added message `AICommon.SideBySideSurveyCTAImpressionEventData`:
+  - No fields
+- Added message `AICommon.SideBySideSurveyResponseEventData`:
+  - No fields
+- Added message `AICommon.SidebySideSurveyMetaAiAnalyticsData`:
+  - No fields
+- Added message `AICommon.SourceProvider`:
+  - No fields
+- Added message `AICommon.event`:
+  - No fields
+- Added message `AICommon.operation`:
+  - No fields
+- Added message `AICommonDeprecated.Metadata`:
+  - No fields
+- Added message `AICommonDeprecated.aiRichResponseContentItem`:
+  - No fields
+- Added message `DeviceCapabilities.Product`:
+  - No fields
+- Added message `DeviceCapabilities.SupportLevel`:
+  - No fields
+- Updated field `E2E.AIQueryFanout.messageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Added message `E2E.AdType`:
+  - No fields
+- Added message `E2E.AttachmentType`:
+  - No fields
+- Added message `E2E.Attribution`:
+  - No fields
+- Added message `E2E.AudienceType`:
+  - No fields
+- Added message `E2E.Audio`:
+  - No fields
+- Added message `E2E.BizBroadcastInsightsContactListRequest`:
+  - No fields
+- Added message `E2E.BizBroadcastInsightsContactListResponse`:
+  - No fields
+- Added message `E2E.BizBroadcastInsightsRefreshRequest`:
+  - No fields
+- Added message `E2E.BloksWidget`:
+  - No fields
+- Added message `E2E.Body`:
+  - No fields
+- Added message `E2E.Button`:
+  - No fields
+- Added message `E2E.ButtonText`:
+  - No fields
+- Added message `E2E.CalendarType`:
+  - No fields
+- Added message `E2E.CallOutcome`:
+  - No fields
+- Added message `E2E.CallParticipant`:
+  - No fields
+- Added message `E2E.CallType`:
+  - No fields
+- Added message `E2E.CarouselCardType`:
+  - No fields
+- Added message `E2E.CatalogSnapshot`:
+  - No fields
+- Added message `E2E.ChatMode`:
+  - No fields
+- Added message `E2E.CloudAPIThreadControl`:
+  - No fields
+- Added message `E2E.CloudAPIThreadControlNotificationContent`:
+  - No fields
+- Added message `E2E.CompanionCanonicalUserNonceFetchRequest`:
+  - No fields
+- Added message `E2E.CompanionCanonicalUserNonceFetchResponse`:
+  - No fields
+- Added message `E2E.CompanionMetaNonceFetchResponse`:
+  - No fields
+- Added message `E2E.ConditionalRevealMessageType`:
+  - No fields
+- Added message `E2E.ContactRefreshResponse`:
+  - No fields
+- Added message `E2E.ContentType`:
+  - No fields
+- Updated field `E2E.ContextInfo.placeholderKey`: optional SignalLocalStorageProtocol.MessageKey (tag 24) → optional Protocol.MessageKey (tag 24).
+- Added message `E2E.DayOfWeekType`:
+  - No fields
+- Added message `E2E.EditType`:
+  - No fields
+- Added message `E2E.EntryPoint`:
+  - No fields
+- Added message `E2E.EventResponseType`:
+  - No fields
+- Added message `E2E.EventStatus`:
+  - No fields
+- Added message `E2E.FlowResponsesCsvBundle`:
+  - No fields
+- Added message `E2E.FontType`:
+  - No fields
+- Added message `E2E.Footer`:
+  - No fields
+- Added message `E2E.Format`:
+  - No fields
+- Added message `E2E.FullHistorySyncOnDemandRequest`:
+  - No fields
+- Added message `E2E.FullHistorySyncOnDemandRequestResponse`:
+  - No fields
+- Added message `E2E.GalaxyFlowAction`:
+  - No fields
+- Added message `E2E.GalaxyFlowActionType`:
+  - No fields
+- Added message `E2E.GroupType`:
+  - No fields
+- Added message `E2E.HSMLocalizableParameter`:
+  - No fields
+- Added message `E2E.Header`:
+  - No fields
+- Added message `E2E.HeaderType`:
+  - No fields
+- Added message `E2E.HistorySyncChunkRetryRequest`:
+  - No fields
+- Added message `E2E.HistorySyncChunkRetryResponse`:
+  - No fields
+- Added message `E2E.HistorySyncOnDemandRequest`:
+  - No fields
+- Added message `E2E.HydratedFourRowTemplate`:
+  - No fields
+- Added message `E2E.ImageSourceType`:
+  - No fields
+- Added message `E2E.InviteLinkGroupType`:
+  - No fields
+- Added message `E2E.InviteType`:
+  - No fields
+- Added message `E2E.Kind`:
+  - No fields
+- Added message `E2E.Line`:
+  - No fields
+- Added message `E2E.LinkPreviewHighQualityThumbnail`:
+  - No fields
+- Added message `E2E.LinkPreviewResponse`:
+  - No fields
+- Added message `E2E.ListType`:
+  - No fields
+- Added message `E2E.LocalChatState`:
+  - No fields
+- Added message `E2E.Lyrics`:
+  - No fields
+- Added message `E2E.MediaType`:
+  - No fields
+- Updated field `E2E.Message.CancelPaymentRequestMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.CommentMessage.targetMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 2) → optional Protocol.MessageKey (tag 2).
+- Updated field `E2E.Message.DeclinePaymentRequestMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.EncCommentMessage.targetMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.EncEventResponseMessage.eventCreationMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.EncReactionMessage.targetMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.KeepInChatMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.OrderMessage.orderRequestMessageId`: optional SignalLocalStorageProtocol.MessageKey (tag 13) → optional Protocol.MessageKey (tag 13).
+- Updated field `E2E.Message.PeerDataOperationRequestMessage.PlaceholderMessageResendRequest.messageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.PinInChatMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.PollAddOptionMessage.pollCreationMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.PollUpdateMessage.pollCreationMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.ProtocolMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.QuestionResponseMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.ReactionMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.RequestLocationUpdateMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.ScheduledCallEditMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.SecretEncryptedMessage.targetMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.SendPaymentMessage.requestMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 3) → optional Protocol.MessageKey (tag 3).
+- Updated field `E2E.Message.StatusNotificationMessage.originalMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 2) → optional Protocol.MessageKey (tag 2).
+- Updated field `E2E.Message.StatusNotificationMessage.responseMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.StatusQuestionAnswerMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.Message.StatusQuotedMessage.originalStatusId`: optional SignalLocalStorageProtocol.MessageKey (tag 4) → optional Protocol.MessageKey (tag 4).
+- Updated field `E2E.Message.StatusStickerInteractionMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `E2E.MessageAssociation.parentMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 2) → optional Protocol.MessageKey (tag 2).
+- Added message `E2E.MessageEditDisplayType`:
+  - No fields
+- Added message `E2E.Mode`:
+  - No fields
+- Added message `E2E.NativeFlowButton`:
+  - No fields
+- Added message `E2E.NativeFlowInfo`:
+  - No fields
+- Added message `E2E.Option`:
+  - No fields
+- Added message `E2E.OrderStatus`:
+  - No fields
+- Added message `E2E.OrderSurface`:
+  - No fields
+- Added message `E2E.Parameters`:
+  - No fields
+- Added message `E2E.PaymentLinkButton`:
+  - No fields
+- Added message `E2E.PaymentLinkHeader`:
+  - No fields
+- Added message `E2E.PaymentLinkHeaderType`:
+  - No fields
+- Added message `E2E.PaymentLinkPreviewMetadata`:
+  - No fields
+- Added message `E2E.PaymentLinkProvider`:
+  - No fields
+- Added message `E2E.PeerDataOperationResult`:
+  - No fields
+- Added message `E2E.Pill`:
+  - No fields
+- Added message `E2E.PlaceholderMessageResendRequest`:
+  - No fields
+- Added message `E2E.PlaceholderMessageResendResponse`:
+  - No fields
+- Added message `E2E.PlaceholderType`:
+  - No fields
+- Added message `E2E.PollVote`:
+  - No fields
+- Added message `E2E.PreviewType`:
+  - No fields
+- Added message `E2E.ProductListInfo`:
+  - No fields
+- Added message `E2E.ProductSnapshot`:
+  - No fields
+- Added message `E2E.ReasonForCalling`:
+  - No fields
+- Added message `E2E.RecentConversationsOnDemandRequest`:
+  - No fields
+- Added message `E2E.ReminderFrequency`:
+  - No fields
+- Added message `E2E.ReminderStatus`:
+  - No fields
+- Added message `E2E.RequestStickerReupload`:
+  - No fields
+- Added message `E2E.RequestUrlPreview`:
+  - No fields
+- Added message `E2E.ScopeHint`:
+  - No fields
+- Added message `E2E.SecretEncType`:
+  - No fields
+- Added message `E2E.Section`:
+  - No fields
+- Added message `E2E.ServiceType`:
+  - No fields
+- Added message `E2E.SingleSelectReply`:
+  - No fields
+- Added message `E2E.SocialMediaPostType`:
+  - No fields
+- Added message `E2E.SplitPaymentStatus`:
+  - No fields
+- Added message `E2E.Status`:
+  - No fields
+- Added message `E2E.StatusNotificationType`:
+  - No fields
+- Added message `E2E.StatusQuotedMessageType`:
+  - No fields
+- Added message `E2E.StatusStickerType`:
+  - No fields
+- Added message `E2E.Sticker`:
+  - No fields
+- Added message `E2E.StickerPackOrigin`:
+  - No fields
+- Added message `E2E.Style`:
+  - No fields
+- Added message `E2E.Surface`:
+  - No fields
+- Added message `E2E.SyncDCollectionFatalRecoveryRequest`:
+  - No fields
+- Added message `E2E.SyncDSnapshotFatalRecoveryResponse`:
+  - No fields
+- Updated field `E2E.ThreadID.threadKey`: optional SignalLocalStorageProtocol.MessageKey (tag 2) → optional Protocol.MessageKey (tag 2).
+- Added message `E2E.Type`:
+  - No fields
+- Added message `E2E.UnauthenticatedBusinessMetadata`:
+  - No fields
+- Added message `E2E.UpdateType`:
+  - No fields
+- Added message `E2E.VideoSourceType`:
+  - No fields
+- Added message `E2E.WaffleNonceFetchResponse`:
+  - No fields
+- Added message `E2E.WebviewPresentationType`:
+  - No fields
+- Added message `E2E.WelcomeTrigger`:
+  - No fields
+- Added message `E2E.WordOffset`:
+  - No fields
+- Added message `E2E.action`:
+  - No fields
+- Added message `E2E.audio`:
+  - No fields
+- Added message `E2E.button`:
+  - No fields
+- Added message `E2E.content`:
+  - No fields
+- Added message `E2E.datetimeOneof`:
+  - No fields
+- Added message `E2E.format`:
+  - No fields
+- Added message `E2E.header`:
+  - No fields
+- Added message `E2E.hydratedButton`:
+  - No fields
+- Added message `E2E.interactiveMessage`:
+  - No fields
+- Added message `E2E.interactiveResponseMessage`:
+  - No fields
+- Added message `E2E.media`:
+  - No fields
+- Added message `E2E.paramOneof`:
+  - No fields
+- Added message `E2E.response`:
+  - No fields
+- Added message `E2E.title`:
+  - No fields
+- Added message `E2E.wallpaper`:
+  - No fields
+- Added message `MdStorageChatRowOpaqueData.ContextInfoExternalAdReplyInfoMediaType`:
+  - No fields
+- Added message `MdStorageChatRowOpaqueData.CtwaContextData`:
+  - No fields
+- Added message `MdStorageChatRowOpaqueData.CtwaContextLinkData`:
+  - No fields
+- Added message `MdStorageMsgRowOpaqueData.LyricsLine`:
+  - No fields
+- Added message `MdStorageMsgRowOpaqueData.WordOffset`:
+  - No fields
+- Added message `SignalLocalStorageProtocol.ChainKey`:
+  - No fields
+- Updated field `SignalLocalStorageProtocol.SessionStructure.Chain.messageKeys`: repeated MessageKey (tag 4) → repeated Protocol.MessageKey (tag 4).
+- Added message `StatusAttributions.Metadata`:
+  - No fields
+- Added message `StatusAttributions.Source`:
+  - No fields
+- Added message `StatusAttributions.attributionData`:
+  - No fields
+- Added message `SyncAction.AccountLinkState`:
+  - No fields
+- Added message `SyncAction.AvatarEventType`:
+  - No fields
+- Added message `SyncAction.BizAISettingsCategory`:
+  - No fields
+- Added message `SyncAction.BusinessFolderChatPreference`:
+  - No fields
+- Added message `SyncAction.ChannelsFolderChatPreference`:
+  - No fields
+- Added message `SyncAction.ChatStartMode`:
+  - No fields
+- Added message `SyncAction.CustomList`:
+  - No fields
+- Added message `SyncAction.DisplayMode`:
+  - No fields
+- Added message `SyncAction.Favorite`:
+  - No fields
+- Added message `SyncAction.GroupHistoryToggleMode`:
+  - No fields
+- Added message `SyncAction.InteractiveMessageActionMode`:
+  - No fields
+- Added message `SyncAction.ListType`:
+  - No fields
+- Added message `SyncAction.MaibaAIFeatureStatus`:
+  - No fields
+- Added message `SyncAction.MaibaAIReplyMode`:
+  - No fields
+- Added message `SyncAction.MarketingMessagePrototypeType`:
+  - No fields
+- Added message `SyncAction.MediaAutoDownloadQualitySetting`:
+  - No fields
+- Added message `SyncAction.MediaQualitySetting`:
+  - No fields
+- Added message `SyncAction.NestingState`:
+  - No fields
+- Added message `SyncAction.NoteType`:
+  - No fields
+- Added message `SyncAction.NotificationActivitySetting`:
+  - No fields
+- Added message `SyncAction.PaidFeature`:
+  - No fields
+- Added message `SyncAction.PaymentNotice`:
+  - No fields
+- Added message `SyncAction.PrivateProcessingStatus`:
+  - No fields
+- Added message `SyncAction.RootSecretEntry`:
+  - No fields
+- Added message `SyncAction.ScheduleWindow`:
+  - No fields
+- Added message `SyncAction.Status`:
+  - No fields
+- Added message `SyncAction.StatusDistributionMode`:
+  - No fields
+- Added message `SyncAction.SubscriptionInfo`:
+  - No fields
+- Updated field `SyncAction.SyncActionValue.SyncActionMessage.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Added message `UserPassword.Value`:
+  - No fields
+- Added message `UserPassword.value`:
+  - No fields
+- Added message `Wa6.AppVersion`:
+  - No fields
+- Added message `Wa6.DNSResolutionMethod`:
+  - No fields
+- Added message `Wa6.DeviceType`:
+  - No fields
+- Added message `Wa6.DistributionChannel`:
+  - No fields
+- Added message `Wa6.Platform`:
+  - No fields
+- Added message `Wa6.ReleaseChannel`:
+  - No fields
+- Added message `Wa6.WebSubPlatform`:
+  - No fields
+- Added message `Wa6.WebdPayload`:
+  - No fields
+- Updated field `Web.CommentMetadata.commentParentKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `Web.EventResponse.eventResponseMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `Web.GroupHistoryIndividualMessageInfo.bundleMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `Web.KeepInChat.key`: optional SignalLocalStorageProtocol.MessageKey (tag 3) → optional Protocol.MessageKey (tag 3).
+- Updated field `Web.MessageAddOn.messageAddOnKey`: optional SignalLocalStorageProtocol.MessageKey (tag 7) → optional Protocol.MessageKey (tag 7).
+- Updated field `Web.NotificationMessageInfo.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Added message `Web.Option`:
+  - No fields
+- Updated field `Web.PaymentInfo.requestMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 6) → optional Protocol.MessageKey (tag 6).
+- Updated field `Web.PinInChat.key`: optional SignalLocalStorageProtocol.MessageKey (tag 2) → optional Protocol.MessageKey (tag 2).
+- Updated field `Web.PollAdditionalMetadata.PollOptionReplayBase.Option.addMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 3) → optional Protocol.MessageKey (tag 3).
+- Updated field `Web.PollAdditionalMetadata.PollOptionReplayEntry.messageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 2) → optional Protocol.MessageKey (tag 2).
+- Updated field `Web.PollAdditionalMetadata.PollOptionReplayEntry.revokedMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 6) → optional Protocol.MessageKey (tag 6).
+- Updated field `Web.PollUpdate.pollUpdateMessageKey`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Updated field `Web.Reaction.key`: optional SignalLocalStorageProtocol.MessageKey (tag 1) → optional Protocol.MessageKey (tag 1).
+- Added message `Web.Type`:
+  - No fields
+- Updated field `Web.WebMessageInfo.key`: required SignalLocalStorageProtocol.MessageKey (tag 1) → required Protocol.MessageKey (tag 1).
+- Updated field `Web.WebMessageInfo.targetMessageId`: optional SignalLocalStorageProtocol.MessageKey (tag 67) → optional Protocol.MessageKey (tag 67).
 
 ## Proto index
 
 | Proto file | Messages | Enums | Definitions |
 |---|---:|---:|---:|
-| `AICommon` | 86 | 34 | 120 |
-| `AICommonDeprecated` | 16 | 6 | 22 |
+| `AICommon` | 102 | 34 | 136 |
+| `AICommonDeprecated` | 18 | 6 | 24 |
 | `Adv` | 5 | 1 | 6 |
 | `Aea` | 1 | 1 | 2 |
 | `Cert` | 5 | 0 | 5 |
 | `ChatLockSettings` | 1 | 0 | 1 |
 | `CompanionReg` | 13 | 2 | 15 |
-| `DeviceCapabilities` | 16 | 4 | 20 |
-| `E2E` | 250 | 94 | 344 |
+| `DeviceCapabilities` | 18 | 4 | 22 |
+| `E2E` | 377 | 94 | 471 |
 | `Ephemeral` | 1 | 0 | 1 |
 | `HistorySync` | 20 | 10 | 30 |
-| `MdStorageChatRowOpaqueData` | 4 | 1 | 5 |
-| `MdStorageMsgRowOpaqueData` | 11 | 3 | 14 |
+| `MdStorageChatRowOpaqueData` | 7 | 1 | 8 |
+| `MdStorageMsgRowOpaqueData` | 13 | 3 | 16 |
 | `MmsRetry` | 2 | 1 | 3 |
 | `Protocol` | 3 | 1 | 4 |
 | `Reporting` | 2 | 0 | 2 |
 | `ServerSync` | 14 | 1 | 15 |
-| `SignalLocalStorageProtocol` | 15 | 0 | 15 |
+| `SignalLocalStorageProtocol` | 16 | 0 | 16 |
 | `SignalWhisperTextProtocol` | 6 | 0 | 6 |
-| `StatusAttributions` | 9 | 5 | 14 |
-| `SyncAction` | 112 | 33 | 145 |
-| `UserPassword` | 3 | 2 | 5 |
+| `StatusAttributions` | 12 | 5 | 17 |
+| `SyncAction` | 140 | 33 | 173 |
+| `UserPassword` | 5 | 2 | 7 |
 | `VnameCert` | 6 | 5 | 11 |
-| `Wa6` | 14 | 13 | 27 |
-| `Web` | 34 | 13 | 47 |
+| `Wa6` | 22 | 13 | 35 |
+| `Web` | 36 | 13 | 49 |
 
 _Generated automatically by `npm start`; this page contains summaries only._

@@ -1,11 +1,11 @@
 {
-  "revision": "1059513149",
+  "revision": "1059545064",
   "extractedAt": "2026-12-17",
   "files": {
     "AICommon": {
-      "messages": 86,
+      "messages": 102,
       "enums": 34,
-      "definitions": 120,
+      "definitions": 136,
       "schema": {
         "AICommon.BizAIMetadataSync": {
           "kind": "message",
@@ -352,7 +352,7 @@
           "fields": {
             "messageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -448,7 +448,7 @@
           "fields": {
             "messageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -2547,7 +2547,7 @@
           "fields": {
             "requestMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -3153,7 +3153,7 @@
             },
             "parentPluginMessageKey": {
               "id": 10,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -3306,18 +3306,98 @@
           },
           "options": {}
         },
+        "AICommon.operation": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.event": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.AIHomeActionType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.SideBySideSurveyAnalyticsData": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.SidebySideSurveyMetaAiAnalyticsData": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.SideBySideSurveyCTAImpressionEventData": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.SideBySideSurveyCTAClickEventData": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
         "AICommon.SideBySideSurveyCardImpressionEventData": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.SideBySideSurveyResponseEventData": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.SideBySideSurveyAbandonEventData": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.AIThreadType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.SourceProvider": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.BotFeatureType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.BotPlanningSearchSourcesMetadata": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.PlanningStepStatus": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.BotPlanningStepSectionMetadata": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommon.BotPlanningSearchSourceProvider": {
           "kind": "message",
           "fields": {},
           "options": {}
         }
       },
-      "sha256": "f3f6701a9ad549ceae4edb33a79a0b4d3916136f037de5e17543a8d079991c76"
+      "sha256": "9f9512e42402793ca773a58b5dda216615395794ebe2c1c35b7dba3055be3048"
     },
     "AICommonDeprecated": {
-      "messages": 16,
+      "messages": 18,
       "enums": 6,
-      "definitions": 22,
+      "definitions": 24,
       "schema": {
         "AICommonDeprecated.AIRichResponseSubMessage": {
           "kind": "message",
@@ -3956,9 +4036,19 @@
             "AI_RICH_RESPONSE_TYPE_STANDARD": 1
           },
           "options": {}
+        },
+        "AICommonDeprecated.Metadata": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "AICommonDeprecated.aiRichResponseContentItem": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
         }
       },
-      "sha256": "2f16583d9a61fc1359e775e1da0ee47b08493d5d47e42d61312b39f86143dbc2"
+      "sha256": "a6839d416f0b1cea057a51e3af953b07b6cc5b1899d2185744d0b267672bf15a"
     },
     "Adv": {
       "messages": 5,
@@ -5175,9 +5265,9 @@
       "sha256": "3512baac8d23b803589f489dc8a4c31f2eb26a9738a57c9f5cb0bb62265434d1"
     },
     "DeviceCapabilities": {
-      "messages": 16,
+      "messages": 18,
       "enums": 4,
-      "definitions": 20,
+      "definitions": 22,
       "schema": {
         "DeviceCapabilities.DeviceCapabilities": {
           "kind": "message",
@@ -5637,14 +5727,24 @@
             }
           },
           "options": {}
+        },
+        "DeviceCapabilities.SupportLevel": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "DeviceCapabilities.Product": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
         }
       },
-      "sha256": "e68bb2208acfccba6d3fe197e8258ab278ccf349af53f38c4ca2e499f6fea0e2"
+      "sha256": "3671a9a2215b67a232e47d4a024c2b5b2af705c8b72cc658a96b9bce5ce3dfaf"
     },
     "E2E": {
-      "messages": 250,
+      "messages": 377,
       "enums": 94,
-      "definitions": 344,
+      "definitions": 471,
       "schema": {
         "E2E.GroupRootKeyRequest": {
           "kind": "message",
@@ -5739,7 +5839,7 @@
           "fields": {
             "messageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -7349,7 +7449,7 @@
             },
             "threadKey": {
               "id": 2,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -7380,7 +7480,7 @@
             },
             "parentMessageKey": {
               "id": 2,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -7523,7 +7623,7 @@
             },
             "placeholderKey": {
               "id": 24,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -10848,7 +10948,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -11243,7 +11343,7 @@
             },
             "targetMessageKey": {
               "id": 2,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -11401,7 +11501,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -11627,7 +11727,7 @@
           "fields": {
             "targetMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -11657,7 +11757,7 @@
           "fields": {
             "eventCreationMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -11687,7 +11787,7 @@
           "fields": {
             "targetMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -13747,7 +13847,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -14962,7 +15062,7 @@
             },
             "orderRequestMessageId": {
               "id": 13,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -15714,7 +15814,7 @@
           "fields": {
             "messageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -16520,7 +16620,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -16580,7 +16680,7 @@
           "fields": {
             "pollCreationMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -16841,7 +16941,7 @@
           "fields": {
             "pollCreationMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -17101,7 +17201,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -17481,7 +17581,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -17503,7 +17603,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -17555,7 +17655,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -17777,7 +17877,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -17807,7 +17907,7 @@
           "fields": {
             "targetMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -17873,7 +17973,7 @@
             },
             "requestMessageKey": {
               "id": 3,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -18146,7 +18246,7 @@
           "fields": {
             "responseMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -18154,7 +18254,7 @@
             },
             "originalMessageKey": {
               "id": 2,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -18187,7 +18287,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -18233,7 +18333,7 @@
             },
             "originalStatusId": {
               "id": 4,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -18254,7 +18354,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -19461,9 +19561,644 @@
             "MEDIA_KEY_DOMAIN_NON_E2EE": 2
           },
           "options": {}
+        },
+        "E2E.hydratedButton": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.WebviewPresentationType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.button": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.action": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.content": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.MediaType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Pill": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.EntryPoint": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.UnauthenticatedBusinessMetadata": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Parameters": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.AdType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ContentType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.AudienceType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Button": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.HeaderType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.header": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ButtonText": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Type": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.NativeFlowInfo": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.response": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ReasonForCalling": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CallOutcome": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CallType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CallParticipant": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ChatMode": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.wallpaper": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CloudAPIThreadControl": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CloudAPIThreadControlNotificationContent": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ConditionalRevealMessageType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.EventStatus": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.EventResponseType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.FontType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PreviewType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.InviteLinkGroupType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.GroupType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.HSMLocalizableParameter": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.paramOneof": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.datetimeOneof": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.DayOfWeekType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CalendarType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ImageSourceType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Header": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Body": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Footer": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.BloksWidget": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.interactiveMessage": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CarouselCardType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.media": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.NativeFlowButton": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Surface": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.interactiveResponseMessage": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Format": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.AttachmentType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.SocialMediaPostType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ListType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Section": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ProductListInfo": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.SingleSelectReply": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Lyrics": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Line": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.WordOffset": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.OrderStatus": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.OrderSurface": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ServiceType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Status": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.InviteType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PaymentLinkButton": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PaymentLinkHeader": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PaymentLinkProvider": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PaymentLinkHeaderType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ReminderFrequency": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ReminderStatus": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.RequestStickerReupload": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.RequestUrlPreview": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.HistorySyncOnDemandRequest": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PlaceholderMessageResendRequest": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.FullHistorySyncOnDemandRequest": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.SyncDCollectionFatalRecoveryRequest": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.HistorySyncChunkRetryRequest": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.GalaxyFlowAction": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CompanionCanonicalUserNonceFetchRequest": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.BizBroadcastInsightsContactListRequest": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.BizBroadcastInsightsRefreshRequest": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.RecentConversationsOnDemandRequest": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.GalaxyFlowActionType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Mode": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PeerDataOperationResult": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.LinkPreviewResponse": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PlaceholderMessageResendResponse": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.WaffleNonceFetchResponse": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.FullHistorySyncOnDemandRequestResponse": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CompanionMetaNonceFetchResponse": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.SyncDSnapshotFatalRecoveryResponse": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CompanionCanonicalUserNonceFetchResponse": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.HistorySyncChunkRetryResponse": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.FlowResponsesCsvBundle": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.BizBroadcastInsightsContactListResponse": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ContactRefreshResponse": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.LinkPreviewHighQualityThumbnail": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PaymentLinkPreviewMetadata": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PlaceholderType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Option": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.PollVote": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ProductSnapshot": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.CatalogSnapshot": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.MessageEditDisplayType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.UpdateType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.LocalChatState": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.WelcomeTrigger": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.EditType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.SecretEncType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Kind": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.SplitPaymentStatus": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Style": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.StatusNotificationType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.StatusQuotedMessageType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.StatusStickerType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.audio": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Sticker": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.StickerPackOrigin": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Audio": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.HydratedFourRowTemplate": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.format": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.title": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.Attribution": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.VideoSourceType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "E2E.ScopeHint": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
         }
       },
-      "sha256": "2e88aabdadcb42d91a614ac3fda843b0d60aeec7d0eb0face2f7b35ae5e96bfd"
+      "sha256": "b7a0e7d0a717cbcdf42a37faab33cd0b71e1dfcfded4884bce4aa7eba4300427"
     },
     "Ephemeral": {
       "messages": 1,
@@ -21199,9 +21934,9 @@
       "sha256": "8b94ab9db967bf0bfa9e1ffc18b148cf3f96b5e6ccce42969000ec79a9682b42"
     },
     "MdStorageChatRowOpaqueData": {
-      "messages": 4,
+      "messages": 7,
       "enums": 1,
-      "definitions": 5,
+      "definitions": 8,
       "schema": {
         "MdStorageChatRowOpaqueData.ChatRowOpaqueData": {
           "kind": "message",
@@ -21411,14 +22146,29 @@
             }
           },
           "options": {}
+        },
+        "MdStorageChatRowOpaqueData.CtwaContextLinkData": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "MdStorageChatRowOpaqueData.CtwaContextData": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "MdStorageChatRowOpaqueData.ContextInfoExternalAdReplyInfoMediaType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
         }
       },
-      "sha256": "62ded326243d7d73284e672d6c060377f37f7bdf5c065f45babe5e4cf7d1ff08"
+      "sha256": "e9f3a790da5407a4d0712a21210093428a7c973b53f1eb5b43cf3390d43e1db0"
     },
     "MdStorageMsgRowOpaqueData": {
-      "messages": 11,
+      "messages": 13,
       "enums": 3,
-      "definitions": 14,
+      "definitions": 16,
       "schema": {
         "MdStorageMsgRowOpaqueData.MsgOpaqueData": {
           "kind": "message",
@@ -22431,9 +23181,19 @@
             }
           },
           "options": {}
+        },
+        "MdStorageMsgRowOpaqueData.LyricsLine": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "MdStorageMsgRowOpaqueData.WordOffset": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
         }
       },
-      "sha256": "bd42bacebe4108cd8f05535c1e00706e5f066e30ac7e69bf5e09dce7bdca9008"
+      "sha256": "26718b2e55465d8b190cc3250feeaae791abd893ddec0f35c578d4e1fc2d1743"
     },
     "MmsRetry": {
       "messages": 2,
@@ -23110,9 +23870,9 @@
       "sha256": "40b3bd23bffcb5e3d52035995751b864f46c53e395560d7d04de7d82a5f75cbc"
     },
     "SignalLocalStorageProtocol": {
-      "messages": 15,
+      "messages": 16,
       "enums": 0,
-      "definitions": 15,
+      "definitions": 16,
       "schema": {
         "SignalLocalStorageProtocol.SenderKeyRecordStructure": {
           "kind": "message",
@@ -23491,7 +24251,7 @@
             },
             "messageKeys": {
               "id": 4,
-              "type": "MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "repeated",
               "keyType": null,
               "oneof": null,
@@ -23667,9 +24427,14 @@
             }
           },
           "options": {}
+        },
+        "SignalLocalStorageProtocol.ChainKey": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
         }
       },
-      "sha256": "9832d0f81325722876346d1c514134799c4ecda45b173645d6d4f1055e54bc20"
+      "sha256": "3eb47873bb4e67ed8e13d819cce6910ff58781a501b773d6b02d1da539762ae1"
     },
     "SignalWhisperTextProtocol": {
       "messages": 6,
@@ -23924,9 +24689,9 @@
       "sha256": "bfb80bca51302311a56bb7fd2f02aa467bbef351908c6462a1e2cc0205dcf176"
     },
     "StatusAttributions": {
-      "messages": 9,
+      "messages": 12,
       "enums": 5,
-      "definitions": 14,
+      "definitions": 17,
       "schema": {
         "StatusAttributions.StatusAttribution": {
           "kind": "message",
@@ -24315,14 +25080,29 @@
             "STATUS_TEMPLATES": 13
           },
           "options": {}
+        },
+        "StatusAttributions.attributionData": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "StatusAttributions.Source": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "StatusAttributions.Metadata": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
         }
       },
-      "sha256": "8a8b9ed4d8148a8b849c93351a945b9113e15e387479f32af84d3f14d3a135de"
+      "sha256": "29247958a9bce47fd1569f70b16c1bb1a2c294a49f44e9f63a7a27c2b2180b94"
     },
     "SyncAction": {
-      "messages": 112,
+      "messages": 140,
       "enums": 33,
-      "definitions": 145,
+      "definitions": 173,
       "schema": {
         "SyncAction.PatchDebugData": {
           "kind": "message",
@@ -28143,7 +28923,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -28850,14 +29630,154 @@
             "CRITICAL_UNBLOCK_LOW": 5
           },
           "options": {}
+        },
+        "SyncAction.AvatarEventType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.BizAISettingsCategory": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.BusinessFolderChatPreference": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.ChannelsFolderChatPreference": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.NestingState": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.Favorite": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.GroupHistoryToggleMode": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.InteractiveMessageActionMode": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.ListType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.ScheduleWindow": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.MaibaAIFeatureStatus": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.MaibaAIReplyMode": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.MarketingMessagePrototypeType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.Status": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.NoteType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.NotificationActivitySetting": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.PaymentNotice": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.PrivateProcessingStatus": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.DisplayMode": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.MediaQualitySetting": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.MediaAutoDownloadQualitySetting": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.StatusDistributionMode": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.CustomList": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.SubscriptionInfo": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.PaidFeature": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.ChatStartMode": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.RootSecretEntry": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "SyncAction.AccountLinkState": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
         }
       },
-      "sha256": "846ad82064add40a968798d7325cab08aac371004b69cd6d30d9283cda7a1acb"
+      "sha256": "d77a683f4a6dcb7483910c15011e9d2c6665935186273b6077ead6939b45fea8"
     },
     "UserPassword": {
-      "messages": 3,
+      "messages": 5,
       "enums": 2,
-      "definitions": 5,
+      "definitions": 7,
       "schema": {
         "UserPassword.UserPassword": {
           "kind": "message",
@@ -28957,9 +29877,19 @@
             }
           },
           "options": {}
+        },
+        "UserPassword.Value": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "UserPassword.value": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
         }
       },
-      "sha256": "e896ced12333d3a5583fd0c444cb2ae8911376798637841361cc525bd71f5254"
+      "sha256": "9827f6540ead37601a2227a7a80af1539fe06de0043e1158d507418b3eadd1da"
     },
     "VnameCert": {
       "messages": 6,
@@ -29262,9 +30192,9 @@
       "sha256": "e6dd2e8d673de49d980a81cb378c9def0461bd860597d4a220dba5dd4351457f"
     },
     "Wa6": {
-      "messages": 14,
+      "messages": 22,
       "enums": 13,
-      "definitions": 27,
+      "definitions": 35,
       "schema": {
         "Wa6.ClientPayload": {
           "kind": "message",
@@ -30477,18 +31407,58 @@
           },
           "options": {}
         },
+        "Wa6.DNSResolutionMethod": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "Wa6.Platform": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "Wa6.AppVersion": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "Wa6.ReleaseChannel": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "Wa6.DeviceType": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "Wa6.DistributionChannel": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "Wa6.WebdPayload": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "Wa6.WebSubPlatform": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
         "Wa6.unknown": {
           "kind": "message",
           "fields": {},
           "options": {}
         }
       },
-      "sha256": "37f031bc2692deee38728529c29ac1f115908d1936c1edff795e4bb55d3895b2"
+      "sha256": "0987c3c1db156a73a101985ba7f60794097c249a8df27fa2cb63da5a87c13546"
     },
     "Web": {
-      "messages": 34,
+      "messages": 36,
       "enums": 13,
-      "definitions": 47,
+      "definitions": 49,
       "schema": {
         "Web.ScheduledMessageMetadata": {
           "kind": "message",
@@ -30581,7 +31551,7 @@
           "fields": {
             "bundleMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -30703,7 +31673,7 @@
             },
             "messageAddOnKey": {
               "id": 7,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -30759,7 +31729,7 @@
           "fields": {
             "eventResponseMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -30841,7 +31811,7 @@
             },
             "key": {
               "id": 2,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -30904,7 +31874,7 @@
             },
             "key": {
               "id": 3,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -31152,7 +32122,7 @@
             },
             "addMessageKey": {
               "id": 3,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -31174,7 +32144,7 @@
             },
             "messageKey": {
               "id": 2,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -31206,7 +32176,7 @@
             },
             "revokedMessageKey": {
               "id": 6,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -31230,7 +32200,7 @@
           "fields": {
             "pollUpdateMessageKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -31284,7 +32254,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -31848,7 +32818,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -31964,7 +32934,7 @@
             },
             "requestMessageKey": {
               "id": 6,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -32098,7 +33068,7 @@
           "fields": {
             "commentParentKey": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -32120,7 +33090,7 @@
           "fields": {
             "key": {
               "id": 1,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "required",
               "keyType": null,
               "oneof": null,
@@ -32560,7 +33530,7 @@
             },
             "targetMessageId": {
               "id": 67,
-              "type": "SignalLocalStorageProtocol.MessageKey",
+              "type": "Protocol.MessageKey",
               "rule": "optional",
               "keyType": null,
               "oneof": null,
@@ -33010,9 +33980,19 @@
             "SCHEDULED_MESSAGE_DELETED": 294
           },
           "options": {}
+        },
+        "Web.Option": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
+        },
+        "Web.Type": {
+          "kind": "message",
+          "fields": {},
+          "options": {}
         }
       },
-      "sha256": "ae0431ab5ee20cb0cd5e86e8594c8b3155968db8a293370980bbb4e946c2385b"
+      "sha256": "41587dcfb5dbf9dc43704001ef878f98bb632881fa4602a1d57285d5c43ab0e8"
     }
   }
 }

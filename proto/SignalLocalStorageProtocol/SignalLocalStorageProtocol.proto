@@ -1,6 +1,8 @@
 syntax = "proto2";
 package SignalLocalStorageProtocol;
 
+import "../Protocol/Protocol.proto";
+
 message SenderKeyRecordStructure {
     repeated SenderKeyStateStructure senderKeyStates = 1;
 }
@@ -66,7 +68,7 @@ message SessionStructure {
         optional bytes senderRatchetKey = 1;
         optional bytes senderRatchetKeyPrivate = 2;
         optional ChainKey chainKey = 3;
-        repeated MessageKey messageKeys = 4;
+        repeated Protocol.MessageKey messageKeys = 4;
         message ChainKey {
             optional uint32 index = 1;
             optional bytes key = 2;
@@ -95,3 +97,8 @@ message SessionStructure {
         optional bytes kyberCiphertext = 5;
     }
 }
+
+// --- Auto-generated placeholders for unresolved types ---
+// These types could not be found in any extracted proto (see
+// the [protoImportResolver] warnings logged during generation).
+message ChainKey {}

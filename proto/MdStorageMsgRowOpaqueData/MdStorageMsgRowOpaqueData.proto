@@ -154,3 +154,9 @@ message MsgRowOpaqueData {
     optional MsgOpaqueData currentMsg = 1;
     optional MsgOpaqueData quotedMsg = 2;
 }
+
+// --- Auto-generated placeholders for unresolved types ---
+// These types could not be found in any extracted proto (see
+// the [protoImportResolver] warnings logged during generation).
+message LyricsLine {}
+message WordOffset {}

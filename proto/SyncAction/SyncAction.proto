@@ -3,7 +3,7 @@ package SyncAction;
 
 import "../ChatLockSettings/ChatLockSettings.proto";
 import "../DeviceCapabilities/DeviceCapabilities.proto";
-import "../SignalLocalStorageProtocol/SignalLocalStorageProtocol.proto";
+import "../Protocol/Protocol.proto";
 
 message PatchDebugData {
     optional bytes currentLthash = 1;
@@ -762,7 +762,7 @@ message SyncActionValue {
         }
     }
     message SyncActionMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional int64 timestamp = 2;
     }
     message SyncActionMessageRange {
@@ -1005,3 +1005,35 @@ enum CollectionName {
     CRITICAL_BLOCK = 4;
     CRITICAL_UNBLOCK_LOW = 5;
 }
+
+// --- Auto-generated placeholders for unresolved types ---
+// These types could not be found in any extracted proto (see
+// the [protoImportResolver] warnings logged during generation).
+message AvatarEventType {}
+message BizAISettingsCategory {}
+message BusinessFolderChatPreference {}
+message ChannelsFolderChatPreference {}
+message NestingState {}
+message Favorite {}
+message GroupHistoryToggleMode {}
+message InteractiveMessageActionMode {}
+message ListType {}
+message ScheduleWindow {}
+message MaibaAIFeatureStatus {}
+message MaibaAIReplyMode {}
+message MarketingMessagePrototypeType {}
+message Status {}
+message NoteType {}
+message NotificationActivitySetting {}
+message PaymentNotice {}
+message PrivateProcessingStatus {}
+message DisplayMode {}
+message MediaQualitySetting {}
+message MediaAutoDownloadQualitySetting {}
+message StatusDistributionMode {}
+message CustomList {}
+message SubscriptionInfo {}
+message PaidFeature {}
+message ChatStartMode {}
+message RootSecretEntry {}
+message AccountLinkState {}

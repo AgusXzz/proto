@@ -36,3 +36,10 @@ message ChatRowOpaqueData {
         }
     }
 }
+
+// --- Auto-generated placeholders for unresolved types ---
+// These types could not be found in any extracted proto (see
+// the [protoImportResolver] warnings logged during generation).
+message CtwaContextLinkData {}
+message CtwaContextData {}
+message ContextInfoExternalAdReplyInfoMediaType {}
