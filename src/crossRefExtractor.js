@@ -16,9 +16,10 @@ function extractCrossRefs(module) {
          const isSingleNonObjectArgCall =
             node?.right?.type === 'CallExpression' &&
             node.right.arguments?.length === 1 &&
-            node.right.arguments[0].type !== 'ObjectExpression';
+            node.right.arguments[0].type === 'Literal' &&
+            typeof node.right.arguments[0].value === 'string';
 
-         if (isSingleNonObjectArgCall) {
+         if (isSingleNonObjectArgCall && node.left?.type === 'Identifier') {
             crossRefs.push({
                alias: node.left.name,
                module: node.right.arguments[0].value,

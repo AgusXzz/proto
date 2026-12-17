@@ -1,5 +1,7 @@
 'use strict';
 
+const path = require('path');
+
 /**
  * Configuration for WhatsApp proto extractor.
  * Tuned for reliability with exponential backoff retry strategy.
@@ -7,7 +9,7 @@
 module.exports = {
    baseURL: 'https://web.whatsapp.com',
    serviceWorkerPath: '/sw.js',
-   outputDir: './proto',
+   outputDir: path.resolve(__dirname, '..', 'proto'),
    requestTimeoutMs: 15000,  // 15 seconds per request
    maxRetries: 3,             // Total attempts: 1 + 3 retries = 4
    retryDelayMs: 1000,        // Base delay for exponential backoff (1s, 2s, 4s)

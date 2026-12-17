@@ -15,17 +15,34 @@ function applyOneofConstraints(constraints, members) {
       return members;
    }
 
-   const oneofs = oneofConstraint.value.properties.map((p) => ({
-      name: p.key.name,
-      type: '__oneof__',
-      members: p.value.elements.map((e) => {
-         const idx = members.findIndex((m) => m.name === e.value);
-         const [member] = members.splice(idx, 1);
-         return member;
-      }),
-   }));
+   const membersByName = new Map(members.map((member) => [member.name, member]));
+   const oneofNames = new Set();
+   const oneofs = oneofConstraint.value.properties.map((property) => {
+      const oneofMembers = property.value.elements.map((element) => {
+         const memberName = element?.value;
+         const member = membersByName.get(memberName);
 
-   return [...members, ...oneofs];
+         if (!member) {
+            throw new Error(
+               `Oneof "${property.key.name}" references unknown field "${memberName}".`
+            );
+         }
+         if (oneofNames.has(memberName)) {
+            throw new Error(`Field "${memberName}" appears in more than one oneof.`);
+         }
+
+         oneofNames.add(memberName);
+         return member;
+      });
+
+      return {
+         name: property.key.name,
+         type: '__oneof__',
+         members: oneofMembers,
+      };
+   });
+
+   return [...members.filter((member) => !oneofNames.has(member.name)), ...oneofs];
 }
 
 /**
@@ -57,6 +74,7 @@ function extractMessageSpec({
    specNode,
    identifiers,
    crossRefs,
+   crossRefMap,
    modulesInfo,
    rename,
    aliasMap = null,
@@ -96,6 +114,7 @@ function extractMessageSpec({
          messageName: targetIdentifier.name,
          identifiers,
          crossRefs,
+         crossRefMap,
          modulesInfo,
          rename,
          aliasMap,
@@ -110,11 +129,16 @@ function extractMessageSpec({
  * each one's members onto the matching identifier.
  */
 function extractAllMessageSpecs(module, { identifiers, crossRefs, modulesInfo, rename }) {
-   // Pre-build aliasMap for O(1) lookups during spec extraction
-   const aliasMap = {};
+   const aliasMap = new Map();
    Object.values(identifiers).forEach((id) => {
-      if (id.alias) aliasMap[id.alias] = id;
+      if (id.alias && !aliasMap.has(id.alias)) aliasMap.set(id.alias, id);
    });
+   const crossRefMap = new Map();
+   for (const reference of crossRefs) {
+      if (reference.alias && !crossRefMap.has(reference.alias)) {
+         crossRefMap.set(reference.alias, reference);
+      }
+   }
 
    walk.simple(module, {
       AssignmentExpression(node) {
@@ -130,6 +154,7 @@ function extractAllMessageSpecs(module, { identifiers, crossRefs, modulesInfo, r
                specNode: node,
                identifiers,
                crossRefs,
+               crossRefMap,
                modulesInfo,
                rename,
                aliasMap,
@@ -143,4 +168,4 @@ function extractAllMessageSpecs(module, { identifiers, crossRefs, modulesInfo, r
    });
 }
 
-module.exports = { extractAllMessageSpecs };
+module.exports = { extractAllMessageSpecs, applyOneofConstraints };

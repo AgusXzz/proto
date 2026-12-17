@@ -12,6 +12,7 @@ const TYPE_REF_PATTERN =
 // re-parsing identical text thousands of times. Cache the parsed root per
 // entry so each one is only ever parsed once.
 const parsedRootCache = new WeakMap();
+const typeIndexCache = new WeakMap();
 
 function getParsedRoot(entry) {
    if (parsedRootCache.has(entry)) return parsedRootCache.get(entry);
@@ -38,15 +39,47 @@ function hasType(entry, path) {
    }
 }
 
+function getTypeIndex(decodedProtoMap) {
+   if (typeIndexCache.has(decodedProtoMap)) {
+      return typeIndexCache.get(decodedProtoMap);
+   }
+
+   const byName = new Map();
+   const protoNames = Object.keys(decodedProtoMap);
+
+   for (const protoName of protoNames) {
+      for (const entry of decodedProtoMap[protoName]) {
+         const root = getParsedRoot(entry);
+         if (!root) continue;
+
+         const visit = (object) => {
+            for (const nested of object.nestedArray || []) {
+               if (nested instanceof protobuf.Type || nested instanceof protobuf.Enum) {
+                  const name = nested.fullName.replace(/^\./, '');
+                  if (!byName.has(name)) byName.set(name, new Set());
+                  byName.get(name).add(protoName);
+               }
+               visit(nested);
+            }
+         };
+
+         visit(root);
+      }
+   }
+
+   const index = { byName, protoNames };
+   typeIndexCache.set(decodedProtoMap, index);
+   return index;
+}
+
 // Computed once instead of on every match inside the hot loop.
 const SCALAR_TYPES = new Set(Object.keys(protobuf.types.basic).filter(Boolean));
 
-// Checks whether `typeName` (optionally qualified as `${node.name}.${typeName}`)
-// resolves against any entry in a given proto file's entry list.
-function existsInEntries(entries, node, typeName) {
-   return entries.some(
-      (entry) =>
-         hasType(entry, `${node.name}.${typeName}`) || hasType(entry, typeName)
+function hasTypeInProto(typeIndex, protoName, node, typeName) {
+   return (
+      typeIndex.byName.get(`${node.name}.${typeName}`)?.has(protoName) ||
+      typeIndex.byName.get(typeName)?.has(protoName) ||
+      false
    );
 }
 
@@ -59,6 +92,7 @@ function findRequiredImports(protoName, decodedProtoMap) {
    const importsNeeded = new Set();
    const externalTypeRefs = new Map();
    const unresolvedTypes = new Set();
+   const typeIndex = getTypeIndex(decodedProtoMap);
    const ownEntries = decodedProtoMap[protoName];
 
    for (const node of ownEntries) {
@@ -78,14 +112,16 @@ function findRequiredImports(protoName, decodedProtoMap) {
          // only `node`'s own content (as before) missed these entirely and
          // caused constant false "not found anywhere" warnings. Check every
          // entry in this proto file first.
-         if (existsInEntries(ownEntries, node, typeName)) continue;
+         if (hasTypeInProto(typeIndex, protoName, node, typeName)) continue;
 
          let foundInProto = null;
 
-         for (const otherProto in decodedProtoMap) {
+         for (const otherProto of typeIndex.protoNames) {
             if (otherProto === protoName) continue;
 
-            if (existsInEntries(decodedProtoMap[otherProto], node, typeName)) {
+            if (
+               hasTypeInProto(typeIndex, otherProto, node, typeName)
+            ) {
                foundInProto = otherProto;
                break;
             }

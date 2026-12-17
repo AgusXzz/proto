@@ -5,14 +5,27 @@
  * Optimized to use a reverse map (aliasMap) if provided, otherwise falls back to O(N) search.
  */
 function findByAlias(identifiers, alias, aliasMap = null) {
+   if (aliasMap instanceof Map) return aliasMap.get(alias);
    if (aliasMap) return aliasMap[alias];
    return Object.values(identifiers).find((item) => item.alias === alias);
 }
 
 function unwrapBinaryOr(node) {
-   return node.type === 'BinaryExpression' && node.operator === '|'
-      ? [].concat(unwrapBinaryOr(node.left), unwrapBinaryOr(node.right))
-      : [node];
+   if (!node) return [];
+
+   const expressions = [];
+   const pending = [node];
+
+   while (pending.length) {
+      const current = pending.pop();
+      if (current?.type === 'BinaryExpression' && current.operator === '|') {
+         pending.push(current.right, current.left);
+      } else if (current) {
+         expressions.push(current);
+      }
+   }
+
+   return expressions;
 }
 
 /**
@@ -44,14 +57,14 @@ function resolveTypeAndFlags(typeFlagsExpression, identifiers) {
  * small array expression. Resolves each entry to either a scalar type name
  * or a cross-referenced message/enum name.
  */
-function resolveMapType(mapTypeArrayNode, identifiers) {
+function resolveMapType(mapTypeArrayNode, identifiers, aliasMap) {
    if (mapTypeArrayNode?.type !== 'ArrayExpression') return 'map';
 
    const parts = mapTypeArrayNode.elements.map((element) => {
       if (element?.property?.name) {
          return element.property.name.toLowerCase();
       }
-      const ref = findByAlias(identifiers, element.name);
+      const ref = findByAlias(identifiers, element?.name, aliasMap);
       return ref ? ref.name : 'unknown';
    });
 
@@ -70,6 +83,7 @@ function resolveMessageOrEnumRef({
    messageName,
    identifiers,
    crossRefs,
+   crossRefMap,
    modulesInfo,
    rename,
    aliasMap = null,
@@ -94,7 +108,9 @@ function resolveMessageOrEnumRef({
       refNode?.object?.left?.name ||
       refNode?.object?.callee?.name;
 
-   const crossRef = crossRefs.find((r) => r.alias === objectAlias);
+   const crossRef = crossRefMap
+      ? crossRefMap.get(objectAlias)
+      : crossRefs.find((reference) => reference.alias === objectAlias);
 
    if (refNode?.property?.name?.includes('Spec')) {
       return rename(refNode.property.name);
@@ -125,6 +141,7 @@ function resolveMember({
    messageName,
    identifiers,
    crossRefs,
+   crossRefMap,
    modulesInfo,
    rename,
    aliasMap = null,
@@ -133,7 +150,7 @@ function resolveMember({
    let type = rawType;
 
    if (type === 'map') {
-      type = resolveMapType(elements[2], identifiers);
+      type = resolveMapType(elements[2], identifiers, aliasMap);
    } else if (type === 'message' || type === 'enum') {
       const isEnumViaType =
          elements[1]?.property?.name === 'ENUM' &&
@@ -148,6 +165,7 @@ function resolveMember({
             messageName,
             identifiers,
             crossRefs,
+            crossRefMap,
             modulesInfo,
             rename,
             aliasMap,
